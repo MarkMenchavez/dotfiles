@@ -1,7 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "update": "disable",
-  "model": "omlx/Qwen3.8-Flash-Next-oQ3.5e-mtp",
+  "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#medium",
   "compaction": {
     "auto": true,
     "buffer": "15%"
@@ -23,25 +23,43 @@
       "model": "omlx/Inkling-2-Mini-oQ4e-mtp"
     },
     "plan": {
-      "model": "omlx/Qwen3.8-Flash-Next-oQ3.5e-mtp"
+      "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#xhigh"
     },
     "build": {
-      "model": "omlx/Qwen3.8-Flash-Next-oQ3.5e-mtp"
+      "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#medium"
     },
     "architect": {
-      "model": "omlx/Qwen3.8-Flash-Next-oQ3.5e-mtp"
+      "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#xhigh"
     },
     "reviewer": {
-      "model": "omlx/gemma-4-31B-it-oQ8e-mtp"
+      "description": "Deep read-only code reviewer using Flash-Next oQ4e (xhigh) to catch edge cases, logic flaws, and regressions overlooked by build",
+      "model": "omlx/Qwen3.8-Flash-Next-oQ4e-mtp#xhigh",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "write",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
     },
     "specialist": {
-      "model": "omlx/Qwen3.8-27B-oQ8e-mtp"
+      "description": "Heavy-duty escalation build agent using Flash-Next oQ4e (xhigh) for complex algorithms, race conditions, and hard bugs",
+      "model": "omlx/Qwen3.8-Flash-Next-oQ4e-mtp#xhigh"
     }
   },
   "providers": {
     "omlx": {
       "package": "@opencode/ai/providers/openai-compatible",
       "name": "oMLX",
+      "compatibility": {
+        "reasoningField": "reasoning_content",
+        "supportsPromptCacheKey": true
+      },
       "settings": {
         "baseURL": "{env:OMLX_BASE_URL}",
         "apiKey": "{env:OMLX_API_KEY}",
@@ -50,8 +68,8 @@
         "chunkTimeout": 300000
       },
       "models": {
-        "Qwen3.8-Flash-Next-oQ3.5e-mtp": {
-          "name": "Qwen3.8-Flash-Next (oQ3.5e-mtp)",
+        "Qwen4-35B-A3B-oQ8e-mtp": {
+          "name": "Qwen4-35B-A3B (oQ8e-mtp)",
           "capabilities": {
             "tools": true,
             "input": [
@@ -72,33 +90,12 @@
             }
           },
           "limit": {
-            "context": 131072,
+            "context": 262144,
             "output": 32768
           }
         },
-        "Qwen3.6-35B-A3B-oQ4e-mtp": {
-          "name": "Qwen3.6-35B-A3B (oQ4e-mtp)",
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ],
-            "reasoning": {
-              "supported": true,
-              "toggle": true
-            }
-          },
-          "limit": {
-            "context": 131072,
-            "output": 32768
-          }
-        },
-        "Qwen3.8-27B-oQ8e-mtp": {
-          "name": "Qwen3.8-27B (oQ8e-mtp)",
+        "Qwen3.8-Flash-Next-oQ4e-mtp": {
+          "name": "Qwen3.8-Flash-Next (oQ4e-mtp)",
           "capabilities": {
             "tools": true,
             "input": [
@@ -125,26 +122,6 @@
         },
         "gemma-4-31B-it-oQ8e-mtp": {
           "name": "Gemma4-31B-it (oQ8e-mtp)",
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ],
-            "reasoning": {
-              "supported": true
-            }
-          },
-          "limit": {
-            "context": 131072,
-            "output": 32768
-          }
-        },
-        "DeepSeek-V4-Flash-0731-oQ2e-mtp": {
-          "name": "DeepSeek-V4-Flash-0731 (oQ2e-mtp)",
           "capabilities": {
             "tools": true,
             "input": [
