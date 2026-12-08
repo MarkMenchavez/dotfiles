@@ -35,20 +35,20 @@
     "build": {
       "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#low"
     },
-    "scribe": {
-      "model": "omlx/gemma-4-31B-it-oQ8e-mtp"
-    },
-    "architect": {
+    "debugger": {
       "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#high"
     },
     "reviewer": {
       "model": "omlx/Inkling-2-Mini-oQ4e-mtp#low"
     },
+    "architect": {
+      "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#high"
+    },
     "specialist": {
       "model": "omlx/Qwen3.8-Flash-Next-oQ6e-mtp#xhigh"
     },
-    "debugger": {
-      "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#high"
+    "scribe": {
+      "model": "omlx/gemma-4-31B-it-oQ8e-mtp"
     }
   },
 
@@ -71,13 +71,43 @@
       },
 
       "models": {
+        "Qwen3.6-35B-A3B-oQ4e-mtp": {
+          "name": "Qwen3.6-35B-A3B (oQ4e-mtp)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          },
+          "variants": [
+            {
+              "id": "off",
+              "body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            }
+          ],
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
+
         "Qwen4-35B-A3B-oQ8e-mtp": {
           "name": "Qwen4-35B-A3B (oQ8e-mtp)",
-
           "settings": {
             "reasoningEffort": "low"
           },
-
           "capabilities": {
             "tools": true,
             "input": [
@@ -98,176 +128,6 @@
               ]
             }
           },
-
-          "limit": {
-            "context": 262144,
-            "output": 32768
-          }
-        },
-
-        "Qwen3.6-35B-A3B-oQ4e-mtp": {
-          "name": "Qwen3.6-35B-A3B (oQ4e-mtp)",
-
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ],
-            "reasoning": {
-              "supported": true,
-              "toggle": true
-            }
-          },
-
-          "variants": [
-            {
-              "id": "off",
-              "body": {
-                "chat_template_kwargs": {
-                  "enable_thinking": false
-                }
-              }
-            }
-          ],
-
-          "limit": {
-            "context": 131072,
-            "output": 16384
-          }
-        },
-
-        "Qwen3.8-Flash-Next-oQ6e-mtp": {
-          "name": "Qwen3.8-Flash-Next (oQ6e-mtp)",
-
-          "settings": {
-            "reasoningEffort": "medium"
-          },
-
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ],
-            "reasoning": {
-              "supported": true,
-              "toggle": true,
-              "effort": [
-                "off",
-                "low",
-                "medium",
-                "xhigh"
-              ]
-            }
-          },
-
-          "limit": {
-            "context": 131072,
-            "output": 32768
-          }
-        },
-
-        "Qwen3.8-Flash-Next-oQ4e-mtp": {
-          "name": "Qwen3.8-Flash-Next (oQ4e-mtp)",
-
-          "settings": {
-            "reasoningEffort": "medium"
-          },
-
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ],
-            "reasoning": {
-              "supported": true,
-              "toggle": true,
-              "effort": [
-                "off",
-                "low",
-                "medium",
-                "xhigh"
-              ]
-            }
-          },
-
-          "limit": {
-            "context": 131072,
-            "output": 32768
-          }
-        },
-
-        "Qwen3.8-Flash-Next-oQ3.5e-mtp": {
-          "name": "Qwen3.8-Flash-Next (oQ3.5e-mtp)",
-
-          "settings": {
-            "reasoningEffort": "medium"
-          },
-
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ],
-            "reasoning": {
-              "supported": true,
-              "toggle": true,
-              "effort": [
-                "off",
-                "low",
-                "medium",
-                "xhigh"
-              ]
-            }
-          },
-
-          "limit": {
-            "context": 131072,
-            "output": 32768
-          }
-        },
-
-        "gemma-4-31B-it-oQ8e-mtp": {
-          "name": "Gemma4-31B-it (oQ8e-mtp)",
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ],
-            "reasoning": {
-              "supported": true,
-              "toggle": true
-            }
-          },
-          "variants": [
-            {
-              "id": "off",
-              "body": {
-                "chat_template_kwargs": {
-                  "enable_thinking": false
-                }
-              }
-            }
-          ],
           "limit": {
             "context": 262144,
             "output": 32768
@@ -303,6 +163,131 @@
           "limit": {
             "context": 131072,
             "output": 16384
+          }
+        },
+
+        "gemma-4-31B-it-oQ8e-mtp": {
+          "name": "Gemma4-31B-it (oQ8e-mtp)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true
+            }
+          },
+          "variants": [
+            {
+              "id": "off",
+              "body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            }
+          ],
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          }
+        },
+
+        "Qwen3.8-Flash-Next-oQ6e-mtp": {
+          "name": "Qwen3.8-Flash-Next (oQ6e-mtp)",
+          "settings": {
+            "reasoningEffort": "medium"
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": [
+                "off",
+                "low",
+                "medium",
+                "xhigh"
+              ]
+            }
+          },
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          }
+        },
+
+        "Qwen3.8-Flash-Next-oQ4e-mtp": {
+          "name": "Qwen3.8-Flash-Next (oQ4e-mtp)",
+          "settings": {
+            "reasoningEffort": "medium"
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": [
+                "off",
+                "low",
+                "medium",
+                "xhigh"
+              ]
+            }
+          },
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          }
+        },
+
+        "Qwen3.8-Flash-Next-oQ3.5e-mtp": {
+          "name": "Qwen3.8-Flash-Next (oQ3.5e-mtp)",
+          "settings": {
+            "reasoningEffort": "medium"
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": [
+                "off",
+                "low",
+                "medium",
+                "xhigh"
+              ]
+            }
+          },
+          "limit": {
+            "context": 131072,
+            "output": 32768
           }
         }
       }
