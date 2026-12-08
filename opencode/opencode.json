@@ -10,39 +10,24 @@
 
   "agents": {
     "general": {
-      "model": "omlx/Qwen3.6-35B-A3B-oQ4e-mtp#low",
+      "model": "omlx/Qwen3.6-35B-A3B-oQ4e-mtp",
       "steps": 12
     },
     "explore": {
-      "model": "omlx/Qwen3.6-35B-A3B-oQ4e-mtp#low",
+      "model": "omlx/Qwen3.6-35B-A3B-oQ4e-mtp",
       "steps": 12
     },
     "title": {
-      "model": "omlx/Qwen3.6-35B-A3B-oQ4e-mtp",
-      "steps": 2,
-      "request": {
-        "body": {
-          "reasoning_effort": "none"
-        }
-      }
+      "model": "omlx/Qwen3.6-35B-A3B-oQ4e-mtp#off",
+      "steps": 2
     },
     "summary": {
-      "model": "omlx/Qwen3.6-35B-A3B-oQ4e-mtp",
-      "steps": 4,
-      "request": {
-        "body": {
-          "reasoning_effort": "none"
-        }
-      }
+      "model": "omlx/Qwen3.6-35B-A3B-oQ4e-mtp#off",
+      "steps": 4
     },
     "compaction": {
       "model": "omlx/Qwen3.6-35B-A3B-oQ4e-mtp",
-      "steps": 4,
-      "request": {
-        "body": {
-          "reasoning_effort": "none"
-        }
-      }
+      "steps": 4
     },
     "plan": {
       "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#high"
@@ -57,16 +42,13 @@
       "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#high"
     },
     "reviewer": {
-      "model": "omlx/Qwen3.8-Flash-Next-oQ6e-mtp#xhigh",
-      "steps": 16
+      "model": "omlx/Inkling-2-Mini-oQ4e-mtp#low"
     },
     "specialist": {
-      "model": "omlx/Qwen3.8-Flash-Next-oQ6e-mtp#xhigh",
-      "steps": 16
+      "model": "omlx/Qwen3.8-Flash-Next-oQ6e-mtp#xhigh"
     },
     "debugger": {
-      "model": "omlx/Inkling-2-Mini-oQ4e-mtp",
-      "steps": 16
+      "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#high"
     }
   },
 
@@ -84,7 +66,7 @@
         "baseURL": "{env:OMLX_BASE_URL}",
         "apiKey": "{env:OMLX_API_KEY}",
         "timeout": 900000,
-        "headerTimeout": 120000,
+        "headerTimeout": 300000,
         "chunkTimeout": 300000
       },
 
@@ -109,6 +91,7 @@
               "supported": true,
               "toggle": true,
               "effort": [
+                "off",
                 "low",
                 "high",
                 "xhigh"
@@ -125,10 +108,6 @@
         "Qwen3.6-35B-A3B-oQ4e-mtp": {
           "name": "Qwen3.6-35B-A3B (oQ4e-mtp)",
 
-          "settings": {
-            "reasoningEffort": "low"
-          },
-
           "capabilities": {
             "tools": true,
             "input": [
@@ -140,14 +119,20 @@
             ],
             "reasoning": {
               "supported": true,
-              "toggle": true,
-              "effort": [
-                "low",
-                "medium",
-                "high"
-              ]
+              "toggle": true
             }
           },
+
+          "variants": [
+            {
+              "id": "off",
+              "body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            }
+          ],
 
           "limit": {
             "context": 131072,
@@ -158,6 +143,10 @@
         "Qwen3.8-Flash-Next-oQ6e-mtp": {
           "name": "Qwen3.8-Flash-Next (oQ6e-mtp)",
 
+          "settings": {
+            "reasoningEffort": "medium"
+          },
+
           "capabilities": {
             "tools": true,
             "input": [
@@ -171,6 +160,7 @@
               "supported": true,
               "toggle": true,
               "effort": [
+                "off",
                 "low",
                 "medium",
                 "xhigh"
@@ -187,6 +177,10 @@
         "Qwen3.8-Flash-Next-oQ4e-mtp": {
           "name": "Qwen3.8-Flash-Next (oQ4e-mtp)",
 
+          "settings": {
+            "reasoningEffort": "medium"
+          },
+
           "capabilities": {
             "tools": true,
             "input": [
@@ -200,6 +194,41 @@
               "supported": true,
               "toggle": true,
               "effort": [
+                "off",
+                "low",
+                "medium",
+                "xhigh"
+              ]
+            }
+          },
+
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          }
+        },
+
+        "Qwen3.8-Flash-Next-oQ3.5e-mtp": {
+          "name": "Qwen3.8-Flash-Next (oQ3.5e-mtp)",
+
+          "settings": {
+            "reasoningEffort": "medium"
+          },
+
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "toggle": true,
+              "effort": [
+                "off",
                 "low",
                 "medium",
                 "xhigh"
@@ -215,7 +244,6 @@
 
         "gemma-4-31B-it-oQ8e-mtp": {
           "name": "Gemma4-31B-it (oQ8e-mtp)",
-
           "capabilities": {
             "tools": true,
             "input": [
@@ -230,16 +258,27 @@
               "toggle": true
             }
           },
-
+          "variants": [
+            {
+              "id": "off",
+              "body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
+            }
+          ],
           "limit": {
-            "context": 131072,
+            "context": 262144,
             "output": 32768
           }
         },
 
         "Inkling-2-Mini-oQ4e-mtp": {
           "name": "Inkling-2-Mini (oQ4e-mtp)",
-
+          "settings": {
+            "reasoningEffort": "low"
+          },
           "capabilities": {
             "tools": true,
             "input": [
@@ -250,10 +289,17 @@
               "text"
             ],
             "reasoning": {
-              "supported": true
+              "supported": true,
+              "toggle": true,
+              "effort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ]
             }
           },
-
           "limit": {
             "context": 131072,
             "output": 16384
