@@ -1,0 +1,73 @@
+[
+	{
+		"name": "oMLX",
+		"vendor": "customendpoint",
+		"apiKey": "${input:chat.lm.secret.-45871a3a}",
+		"apiType": "chat-completions",
+		"models": [
+			{
+				"id": "Qwen4-35B-A3B-oQ8e-mtp",
+				"name": "Qwen4-35B-A3B (oQ8e-mtp)",
+				"url": "http://10.0.2.2:8000",
+				"toolCalling": true,
+				"vision": true,
+				"maxInputTokens": 262144,
+				"maxOutputTokens": 32768
+			},
+			{
+				"id": "Qwen3.6-35B-A3B-oQ4e-mtp",
+				"name": "Qwen3.6-35B-A3B (oQ4e-mtp)",
+				"url": "http://10.0.2.2:8000",
+				"toolCalling": true,
+				"vision": true,
+				"maxInputTokens": 131072,
+				"maxOutputTokens": 16384
+			},
+			{
+				"id": "Qwen3.8-Flash-Next-oQ6e-mtp",
+				"name": "Qwen3.8-Flash-Next (oQ6e-mtp)",
+				"url": "http://10.0.2.2:8000",
+				"toolCalling": true,
+				"vision": true,
+				"maxInputTokens": 131072,
+				"maxOutputTokens": 32768
+			},
+			{
+				"id": "Qwen3.8-Flash-Next-oQ4e-mtp",
+				"name": "Qwen3.8-Flash-Next (oQ4e-mtp)",
+				"url": "http://10.0.2.2:8000",
+				"toolCalling": true,
+				"vision": true,
+				"maxInputTokens": 131072,
+				"maxOutputTokens": 32768
+			},
+			{
+				"id": "Qwen3.8-Flash-Next-oQ3.5e-mtp",
+				"name": "Qwen3.8-Flash-Next (oQ3.5e-mtp)",
+				"url": "http://10.0.2.2:8000",
+				"toolCalling": true,
+				"vision": true,
+				"maxInputTokens": 131072,
+				"maxOutputTokens": 32768
+			},
+			{
+				"id": "gemma-4-31B-it-oQ8e-mtp",
+				"name": "Gemma4-31B-it (oQ8e-mtp)",
+				"url": "http://10.0.2.2:8000",
+				"toolCalling": true,
+				"vision": true,
+				"maxInputTokens": 262144,
+				"maxOutputTokens": 32768
+			},
+			{
+				"id": "Inkling-2-Mini-oQ4e-mtp",
+				"name": "Inkling-2-Mini (oQ4e-mtp)",
+				"url": "http://10.0.2.2:8000",
+				"toolCalling": true,
+				"vision": true,
+				"maxInputTokens": 131072,
+				"maxOutputTokens": 16384
+			}
+		]
+	}
+]
