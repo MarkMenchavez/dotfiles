@@ -10,23 +10,23 @@
 
   "agents": {
     "general": {
-      "model": "omlx/Qwen3.6-35B-A3B-oQ4e-mtp",
+      "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#low",
       "steps": 12
     },
     "explore": {
-      "model": "omlx/Qwen3.6-35B-A3B-oQ4e-mtp",
+      "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#low",
       "steps": 12
     },
     "title": {
-      "model": "omlx/Qwen3.6-35B-A3B-oQ4e-mtp#off",
+      "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#off",
       "steps": 2
     },
     "summary": {
-      "model": "omlx/Qwen3.6-35B-A3B-oQ4e-mtp#off",
+      "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#off",
       "steps": 4
     },
     "compaction": {
-      "model": "omlx/Qwen3.6-35B-A3B-oQ4e-mtp",
+      "model": "omlx/Qwen4-35B-A3B-oQ8e-mtp#low",
       "steps": 4
     },
     "plan": {
